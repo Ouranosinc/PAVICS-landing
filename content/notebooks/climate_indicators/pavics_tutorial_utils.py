@@ -2,6 +2,7 @@ import ctypes
 import ctypes.util
 import sys
 import threading
+
 from dask.distributed import WorkerPlugin
 
 
@@ -20,7 +21,11 @@ def _silence_hdf5_c() -> None:
             lib = ctypes.CDLL(libname)
             # Explicitly define C types to prevent integer/pointer truncation across platforms
             # herr_t H5Eset_auto2(hid_t estack_id, H5E_auto2_t func, void *client_data)
-            lib.H5Eset_auto2.argtypes = [ctypes.c_int64, ctypes.c_void_p, ctypes.c_void_p]
+            lib.H5Eset_auto2.argtypes = [
+                ctypes.c_int64,
+                ctypes.c_void_p,
+                ctypes.c_void_p,
+            ]
             lib.H5Eset_auto2.restype = ctypes.c_int
 
             # H5E_DEFAULT = 0, func = None, client_data = None
@@ -32,6 +37,7 @@ def _silence_hdf5_c() -> None:
     # Fallback via h5py if installed and libhdf5 wasn't found by name (e.g., bundled wheels)
     try:
         import h5py
+
         h5py._errors.silence_errors()
     except Exception:
         pass
