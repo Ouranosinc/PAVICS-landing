@@ -1,38 +1,3 @@
-# NBVAL_SKIP
-# from dask.distributed import WorkerPlugin
-# import ctypes
-# import sys
-
-# def _silence_hdf5_c():
-#     # Find loaded libhdf5 in the current worker process
-#     for libname in ("libhdf5.so", "libhdf5.dylib", "hdf5.dll"):
-#         try:
-#             lib = ctypes.CDLL(libname)
-#             # H5Eset_auto2(H5E_DEFAULT=0, func=None, client_data=None)
-#             lib.H5Eset_auto2(ctypes.c_int64(0), None, None)
-#             return
-#         except OSError:
-#             continue
-#     # Fallback via h5py if available
-#     try:
-#         import h5py
-#         h5py._errors.silence_errors()
-#     except Exception:
-#         pass
-
-# class SilenceHDF5Plugin(WorkerPlugin):
-#     def setup(self, worker):
-#         # Silence main worker thread
-#         _silence_hdf5_c()
-#         # Silence every new thread spawned by Dask's ThreadPoolExecutor
-#         def thread_hook(frame, event, arg):
-#             if event == "call":
-#                 _silence_hdf5_c()
-#                 sys.setprofile(None)  # Only needs to run once per thread
-#         sys.setprofile(thread_hook)
-#         import threading
-#         threading.setprofile(thread_hook)
-
 import ctypes
 import ctypes.util
 import sys
